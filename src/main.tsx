@@ -4,16 +4,30 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 
 import './index.css';
 
-import Home from './page/home/index.tsx';
+import Layout from './components/layout/index.tsx';
+import Home from './page/home';
+import Creative from './page/creative';
+import About from './page/about';
 import Error from './page/error/index.tsx';
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <Home />,
-    errorElement: <Error />, 
+    element: <Layout />,
+    errorElement: <Error />,
     children: [
-      // define your other child routes here
+      {
+        index: true,
+        element: <Home />,
+      },
+      {
+        path: "creative",
+        element: <Creative />,
+      },
+      {
+        path: "about",
+        element: <About />,
+      },
     ],
   },
 ]);

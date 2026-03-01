@@ -1,0 +1,140 @@
+.about-section {
+  min-height: calc(100vh - 70px);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 4rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-container {
+  max-width: 900px;
+  width: 100%;
+}
+
+.about-content {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-title {
+  font-size: 2.5rem;
+  color: white;
+  text-align: center;
+  margin: 0 0 2rem 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.about-text {
+  display: grid;
+  gap: 2rem;
+}
+
+.about-item {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: slideInLeft 0.8s ease-out backwards;
+}
+
+.about-item:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.about-item:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.about-item:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.about-item h2 {
+  font-size: 1.5rem;
+  color: #667eea;
+  margin: 0 0 1rem 0;
+}
+
+.about-item p {
+  color: #666;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.tech-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.tech-list li {
+  color: #667eea;
+  font-weight: 500;
+  position: relative;
+  padding-left: 1.5rem;
+  animation: fadeIn 0.6s ease-out backwards;
+}
+
+.tech-list li:before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: #764ba2;
+  font-size: 1.2rem;
+}
+
+.tech-list li:nth-child(1) { animation-delay: 0.1s; }
+.tech-list li:nth-child(2) { animation-delay: 0.15s; }
+.tech-list li:nth-child(3) { animation-delay: 0.2s; }
+.tech-list li:nth-child(4) { animation-delay: 0.25s; }
+.tech-list li:nth-child(5) { animation-delay: 0.3s; }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .about-section {
+    padding: 2rem 1rem;
+  }
+
+  .about-title {
+    font-size: 1.8rem;
+  }
+
+  .tech-list {
+    grid-template-columns: 1fr;
+  }
+}
